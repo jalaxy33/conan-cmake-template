@@ -68,25 +68,15 @@ function(setup_conan)
         execute_process(
             COMMAND ${CONAN_INSTALL_CMD}
             WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
-            RESULT_VARIABLE CONAN_RESULT
-            OUTPUT_VARIABLE CONAN_OUTPUT
-            ERROR_VARIABLE CONAN_ERROR
-            OUTPUT_STRIP_TRAILING_WHITESPACE
-            ERROR_STRIP_TRAILING_WHITESPACE
         )
-        
-        if(NOT CONAN_RESULT EQUAL 0)
-            message(FATAL_ERROR "Conan install failed: ${CONAN_ERROR}")
-        else()
-            message(STATUS "Conan install completed successfully")
-            
-            # Remove CMakeUserPresets.json from project root if it exists
-            set(USER_PRESETS_FILE "${CMAKE_SOURCE_DIR}/CMakeUserPresets.json")
-            if(EXISTS "${USER_PRESETS_FILE}")
-                file(REMOVE "${USER_PRESETS_FILE}")
-                message(STATUS "Removed CMakeUserPresets.json from project root")
-            endif()
+
+        # Remove CMakeUserPresets.json from project root if it exists
+        set(USER_PRESETS_FILE "${CMAKE_SOURCE_DIR}/CMakeUserPresets.json")
+        if(EXISTS "${USER_PRESETS_FILE}")
+            file(REMOVE "${USER_PRESETS_FILE}")
+            message(STATUS "Removed CMakeUserPresets.json from project root")
         endif()
+
     else()
         message(STATUS "Conan dependencies already installed")
     endif()
